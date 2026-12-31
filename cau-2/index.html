@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính điểm</title>
+</head>
+
+<body>
+    <script>
+        function roundGrade(grades) {
+            let message = "";
+            if (grades < 0 || grades > 100) {
+                message = "Không hợp lệ, điểm phải từ 0 đến 100";
+                return message;
+            }
+
+            if (grades < 48) {
+                return grades;
+            }
+
+            let nextMultiple = Math.ceil(grades / 5) * 5;
+            let distance = nextMultiple - grades;
+            if (distance < 3) {
+                return nextMultiple;
+            }
+            else {
+                return grades;
+            }
+        }
+
+        let grades = Number(prompt("Nhập điểm học sinh: "));
+        console.log(roundGrade(grades));
+    </script>
+</body>
+
+</html>
