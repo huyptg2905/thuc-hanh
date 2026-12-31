@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm bội chung của 3 và 5</title>
+</head>
+
+<body>
+    <script>
+        const arrayNumber = [];
+        let n = Number(prompt("Nhập số lượng phần tử (từ 1 đến 20):"));
+
+        while (n <= 0 || n > 20 || !Number.isInteger(n)) {
+            n = Number(prompt("Số lượng không hợp lệ! Vui lòng nhập lại (1 - 20):"));
+        }
+
+        for (let i = 0; i < n; i++) {
+            let input = prompt("Nhập vào 1 số nguyên: ");
+
+            while (input === null || input.trim() === "" || !Number.isInteger(Number(input))) {
+                input = prompt("Vui lòng nhập vào một số nguyên: ");
+            }
+            let number = Number(input);
+            arrayNumber.push(number);
+        }
+
+        console.log("Mảng vừa nhập là: ", arrayNumber.join(","));
+
+        let sum = 0;
+        console.log("Các số là bội chung của 3 và 5 : ")
+        for (let i = 0; i < arrayNumber.length; i++) {
+            if (arrayNumber[i] % 3 === 0 && arrayNumber[i] % 5 === 0) {
+                sum += arrayNumber[i];
+                console.log(arrayNumber[i]);
+            }
+        }
+        console.log("Tổng là: " + sum);
+    </script>
+</body>
+
+</html>
