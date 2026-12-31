@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đếm các cặp số</title>
+</head>
+
+<body>
+    <script>
+        const arr = [];
+        let n = Number(prompt("Mời nhập vào số n: "));
+        while (n < 1 || n > 50 || !Number.isInteger(n)) {
+            n = Number(prompt("Mời nhập lại n, n phải là số nguyên bắt đầu từ 1 đến 50"));
+        }
+
+        for (let i = 0; i < n; i++) {
+            let input = prompt("Nhập vào 1 số nguyên: ");
+
+            while (input === null || input.trim() === "" || !Number.isInteger(Number(input))) {
+                input = prompt("Vui lòng nhập vào một số nguyên: ");
+            }
+            let number = Number(input);
+            arr.push(number);
+        }
+
+        let k = Number(prompt("Mời nhập vào số nguyên dương k: "));
+        while (k <= 0 || !Number.isInteger(k)) {
+            k = Number(prompt("Mời nhập lại số nguyên dương k: "));
+        }
+
+        let count = 0;
+        let sum = 0;
+        const pairs = [];
+        for (let i = 0; i < arr.length; i++) {
+            for (let j = i + 1; j < arr.length; j++) {
+                sum = arr[i] + arr[j];
+                if (sum % k === 0) {
+                    count += 1;
+                    pairs.push("(" + arr[i] + ", " + arr[j] + ")");
+                }
+            }
+        }
+
+        console.log("Mảng vừa nhập: " + arr.join(", "));
+        console.log("Giá trị k: " + k);
+        console.log("Các cặp số thỏa mãn:");
+        if (count === 0) {
+            console.log("Không có cặp số nào thỏa mãn.");
+        } else {
+            console.log(pairs.join("\n"));
+        }
+        console.log("Số cặp số có tổng chia hết cho k là: " + count);
+    </script>
+</body>
+
+</html>
